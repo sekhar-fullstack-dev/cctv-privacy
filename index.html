@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — CCTV App</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #fff;
+      color: #111;
+      line-height: 1.7;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+    h1 { font-size: 1.75rem; font-weight: 700; margin-bottom: 4px; }
+    .meta { color: #555; font-size: 0.9rem; margin-bottom: 40px; }
+    h2 { font-size: 1.1rem; font-weight: 700; margin: 36px 0 10px; text-transform: uppercase; letter-spacing: 0.05em; }
+    p { margin-bottom: 12px; }
+    ul { margin: 8px 0 12px 20px; }
+    li { margin-bottom: 6px; }
+    a { color: #111; }
+    hr { border: none; border-top: 1px solid #e5e5e5; margin: 40px 0; }
+  </style>
+</head>
+<body>
+
+  <h1>Privacy Policy</h1>
+  <p class="meta">CCTV App &nbsp;·&nbsp; Last updated: June 12, 2025 &nbsp;·&nbsp; Developer: Chandra Sekhar</p>
+
+  <p>This Privacy Policy describes how the CCTV app ("the App", "we", "us") collects, uses, and protects information when you use the App on your Android device. By using the App you agree to the practices described here.</p>
+
+  <h2>1. What the App Does</h2>
+  <p>The App allows an Android device to act as a <strong>security camera</strong> (Camera role) or as a <strong>remote viewer</strong> (Viewer role). Camera devices record video locally, optionally stream live video to a paired Viewer device, and optionally upload recordings to a private cloud server for remote playback.</p>
+
+  <h2>2. Data We Collect</h2>
+
+  <p><strong>Account data</strong></p>
+  <ul>
+    <li>Email address and user ID via Firebase Authentication, used solely to identify your device and authorise access to your own recordings.</li>
+  </ul>
+
+  <p><strong>Camera and video data</strong></p>
+  <ul>
+    <li>Video recorded by the device camera is stored locally on the device.</li>
+    <li>If you enable the <em>Cloud Backup</em> feature, recordings are uploaded to a private server operated by us. Uploads are authenticated with your Firebase ID token — no other user can access your recordings.</li>
+    <li>Live video is streamed peer-to-peer via WebRTC directly to your paired Viewer device. We do not store live stream content.</li>
+  </ul>
+
+  <p><strong>Biometric data (face recognition)</strong></p>
+  <ul>
+    <li>If you use the <em>Enroll Face</em> feature, facial embeddings (mathematical vectors derived from face images) are computed on-device using a local TFLite model and stored only in the app's private local storage (<code>filesDir</code>).</li>
+    <li>Face embeddings are never transmitted off the device. Raw face images are not stored.</li>
+    <li>This data is used exclusively to suppress motion-detection alerts when a known face is recognised.</li>
+    <li>You can delete all enrolled face data at any time via Settings → Clear Faces.</li>
+  </ul>
+
+  <p><strong>Motion detection events</strong></p>
+  <ul>
+    <li>When motion is detected, a thumbnail image and timestamp are stored locally on the device for your review. These are not uploaded unless Cloud Backup is enabled.</li>
+  </ul>
+
+  <p><strong>Device and session data</strong></p>
+  <ul>
+    <li>A randomly generated device ID (UUID) is stored locally and used to register your camera in Firebase Firestore so your Viewer device can find it. This ID is visible only to your account.</li>
+    <li>WebRTC signalling messages (session descriptions and ICE candidates) are stored temporarily in Firestore during connection setup and are not retained after the session ends.</li>
+  </ul>
+
+  <h2>3. How We Use Your Data</h2>
+  <ul>
+    <li>To authenticate you and ensure only you can access your recordings and camera streams.</li>
+    <li>To enable live streaming between your Camera and Viewer devices over WebRTC.</li>
+    <li>To store and serve your recordings when Cloud Backup is enabled.</li>
+    <li>To detect motion and alert you — entirely on-device; no video frames leave the device for AI processing.</li>
+  </ul>
+  <p>We do not use your data for advertising, analytics, or any purpose beyond operating the App's features.</p>
+
+  <h2>4. Data Sharing</h2>
+  <p>We do not sell, rent, or share your personal data with third parties, except:</p>
+  <ul>
+    <li><strong>Firebase (Google LLC)</strong> — Authentication and Firestore database services. Governed by <a href="https://firebase.google.com/support/privacy" target="_blank">Google's Privacy Policy</a>.</li>
+    <li><strong>Our private cloud server</strong> — If Cloud Backup is enabled, recordings are stored on a server we control. No third party has access to this server.</li>
+  </ul>
+
+  <h2>5. Data Retention</h2>
+  <ul>
+    <li><strong>Local recordings</strong> — retained until you delete them from the device.</li>
+    <li><strong>Cloud recordings</strong> — retained until you delete them via the app or request deletion.</li>
+    <li><strong>Face embeddings</strong> — retained until you use the Clear Faces option in Settings.</li>
+    <li><strong>Firestore signalling data</strong> — session documents are overwritten on each new connection and not archived.</li>
+    <li><strong>Account data</strong> — retained until you delete your account.</li>
+  </ul>
+
+  <h2>6. Security</h2>
+  <ul>
+    <li>All cloud uploads require a valid Firebase ID token — unauthenticated requests are rejected.</li>
+    <li>Live streams are peer-to-peer and encrypted by WebRTC's built-in DTLS/SRTP.</li>
+    <li>Face embeddings never leave the device.</li>
+  </ul>
+
+  <h2>7. Children's Privacy</h2>
+  <p>The App is not directed at children under 13 and we do not knowingly collect data from children. If you believe a child has provided personal data, please contact us so we can delete it.</p>
+
+  <h2>8. Your Rights</h2>
+  <p>You may at any time:</p>
+  <ul>
+    <li>Delete local recordings and face data from within the App.</li>
+    <li>Request deletion of your cloud recordings and account by contacting us.</li>
+    <li>Revoke camera and notification permissions via Android system settings.</li>
+  </ul>
+
+  <h2>9. Changes to This Policy</h2>
+  <p>We may update this policy. The "Last updated" date at the top will reflect any changes. Continued use of the App after changes constitutes acceptance of the updated policy.</p>
+
+  <hr />
+
+  <h2>Contact</h2>
+  <p>For any privacy-related questions or data deletion requests:<br />
+  <a href="mailto:sekhar.fullstack.dev@gmail.com">sekhar.fullstack.dev@gmail.com</a></p>
+
+</body>
+</html>
